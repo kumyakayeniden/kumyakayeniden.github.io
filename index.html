@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumyaka · Ocak 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@500;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: quiet, uneasy, adult. Few words, lots of paper.
+IDEA: the page is the found card itself, unfolded: the Kumyaka poster world printed in ink on cream stock.
+PICTURE: the hill above town drawn in black wave lines, radar dish on its tower, one yellowish light that wakes, slides right and dies.
+COLOUR and TYPE: the series' own cream paper, black ink, one blood red; the light is the only warm yellow. Stencil display like the logo, plain grotesk body.
+LAYOUT: one column, a card on a phone: picture, the line, the logo, date, two links, the small print.
+*/
+:root{color-scheme:light;--paper:#ece6d8;--paper2:#e3dccb;--ink:#1d1b18;--soft:#5d574d;--red:#b3352b;--glow:#f2c45a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.2px);background-size:5px 5px}
+main{max-width:560px;margin:0 auto;padding:clamp(18px,4vw,40px) 20px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:100%}
+.scene{width:100%;aspect-ratio:4/4.3;position:relative;border:1.5px solid var(--ink);background:var(--paper2)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.line{margin:28px 0 6px;font-family:"Big Shoulders Stencil Display",Archivo,sans-serif;font-weight:700;font-size:clamp(34px,9vw,48px);line-height:1.05;text-wrap:balance}
+.sub{margin:0;color:var(--soft);max-width:30ch}
+.logo{margin:30px 0 4px;font-family:"Big Shoulders Stencil Display",Archivo,sans-serif;font-weight:500;font-size:clamp(40px,12vw,64px);letter-spacing:.32em;line-height:1;padding-left:.32em}
+.yeniden{color:var(--red);font-weight:600;font-size:14px;letter-spacing:.6em;padding-left:.6em}
+.date{margin:18px 0 0;font-weight:600;font-size:17px}
+.date span{color:var(--soft);font-weight:400}
+.links{display:grid;gap:10px;width:100%;margin-top:26px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;font:600 16px Archivo,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn.main:hover,.btn.main:focus-visible{background:var(--red);border-color:var(--red)}
+.btn svg{width:18px;height:18px;flex:none}
+small{display:block;margin-top:30px;color:var(--soft);font-size:13px;max-width:34ch}
+.light{animation:wake 9s ease-in-out infinite}
+@keyframes wake{0%,12%{opacity:0;transform:translateX(0)}20%,46%{opacity:1;transform:translateX(0)}66%{opacity:.85;transform:translateX(34px)}74%,100%{opacity:0;transform:translateX(40px)}}
+.dish{transform-origin:270px 214px;animation:turn 9s ease-in-out infinite}
+@keyframes turn{0%,50%{transform:rotate(0)}64%,100%{transform:rotate(-14deg)}}
+.playing .dish{animation-duration:4s}
+@media (prefers-reduced-motion:reduce){.light,.dish{animation:none}.light{opacity:1}}
+</style>
+</head>
+<body>
+<main>
+  <div class="scene" aria-label="Kumyaka'nın üstündeki tepe, radar çanağı ve ağaçların arasında yanan sarımsı bir ışık" role="img">
+    <svg viewBox="0 0 400 430" preserveAspectRatio="xMidYMid slice" id="art"></svg>
+  </div>
+
+  <p class="line" id="line">Bekçi yok orada.</p>
+  <p class="sub" id="sub">Herkes efsane diyor. Bir tek onlar hatırlıyor.</p>
+
+  <div class="logo" aria-label="Kumyaka">KUMYAKA</div>
+  <div class="yeniden">YENİDEN</div>
+  <p class="date">Ocak 2027 <span>· YouTube · UGN Yapım</span></p>
+
+  <div class="links">
+    <button class="btn main" id="hum" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <span>Kulaklık tak, dinle</span>
+    </button>
+    <a class="btn" href="https://www.instagram.com/kumyakayeniden/" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      Instagram · @kumyakayeniden
+    </a>
+    <a class="btn" href="https://www.youtube.com/results?search_query=UGN+Yap%C4%B1m" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
+      YouTube · UGN Yapım
+    </a>
+  </div>
+
+  <small>KUMYAKA — Yeniden, UGN Yapım'ın kurgusal bir dizisidir. Kumyaka hayali bir yerdir.</small>
+</main>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const art = document.getElementById('art');
+  let s = '';
+
+  // sky: dense horizontal hatch, darker toward the top
+  for (let y = 6; y < 230; y += 5) {
+    const w = 1.6 - y / 200;
+    if (w <= 0.15) continue;
+    let d = `M-10 ${y}`;
+    for (let x = -10; x <= 410; x += 20) d += ` Q${x + 5} ${y + Math.sin((x + y) * 0.05) * 1.4} ${x + 10} ${y} T${x + 20} ${y}`;
+    s += `<path d="${d}" stroke="#1d1b18" stroke-width="${w.toFixed(2)}" fill="none" opacity=".85"/>`;
+  }
+
+  // the hill: filled silhouette then contour lines
+  const hill = 'M-10 300 C60 280 110 250 170 236 C220 224 250 218 285 222 C330 228 370 250 410 270 L410 430 L-10 430 Z';
+  s += `<path d="${hill}" fill="#e3dccb"/>`;
+  for (let i = 0; i < 16; i++) {
+    const o = i * 7;
+    s += `<path d="M-10 ${300 + o} C60 ${280 + o} 110 ${250 + o} 170 ${236 + o} C220 ${224 + o} 250 ${218 + o} 285 ${222 + o} C330 ${228 + o} 370 ${250 + o} 410 ${270 + o}" stroke="#1d1b18" stroke-width="${(0.8 + i * 0.06).toFixed(2)}" fill="none"/>`;
+  }
+
+  // pines along the ridge
+  const pines = [[40,288],[58,282],[78,274],[96,266],[118,258],[140,250],[300,230],[322,236],[344,244],[364,252],[386,262]];
+  pines.forEach(([x, y]) => {
+    const h = 26 + (x % 7);
+    s += `<path d="M${x} ${y - h} L${x - 8} ${y} L${x + 8} ${y} Z" fill="#1d1b18"/>`;
+  });
+
+  // concrete blocks
+  s += `<rect x="196" y="214" width="34" height="14" fill="#1d1b18"/><rect x="300" y="210" width="26" height="16" fill="#1d1b18"/>`;
+
+  // radar tower (lattice) and dish
+  s += `<g stroke="#1d1b18" stroke-width="1.6" fill="none">
+          <path d="M256 228 L266 182 M284 228 L274 182 M266 182 L274 182"/>
+          <path d="M258 218 L282 208 M260 208 L280 198 M262 198 L278 190 M282 218 L258 208 M280 208 L260 198 M278 198 L262 190"/>
+        </g>
+        <g class="dish">
+          <path d="M248 170 Q270 206 294 170 Z" fill="#b3352b" stroke="#1d1b18" stroke-width="1.6"/>
+          <path d="M271 186 L271 214" stroke="#1d1b18" stroke-width="2"/>
+          <circle cx="271" cy="172" r="2.4" fill="#1d1b18"/>
+        </g>`;
+
+  // the light: glow among the trees on the ridge
+  s += `<defs><radialGradient id="g"><stop offset="0" stop-color="#f2c45a" stop-opacity=".95"/><stop offset=".35" stop-color="#f2c45a" stop-opacity=".45"/><stop offset="1" stop-color="#f2c45a" stop-opacity="0"/></radialGradient></defs>
+        <g class="light"><circle cx="226" cy="204" r="34" fill="url(#g)"/><circle cx="226" cy="204" r="3.2" fill="#fff4cf"/></g>`;
+
+  // sea: covers the foot of the hill, then long waves
+  s += `<rect x="-10" y="352" width="420" height="90" fill="#e3dccb"/>`;
+  for (let y = 360; y < 440; y += 6) {
+    let d = `M-10 ${y}`;
+    for (let x = -10; x <= 410; x += 24) d += ` Q${x + 6} ${y - 2.4} ${x + 12} ${y} T${x + 24} ${y}`;
+    s += `<path d="${d}" stroke="#1d1b18" stroke-width="1.3" fill="none"/>`;
+  }
+  s += `<rect x="-10" y="352" width="420" height="4" fill="#e3dccb"/>`;
+
+  // town houses at the shore
+  [[30,352],[52,352],[84,352],[110,352],[150,352]].forEach(([x, y], i) => {
+    const w = 16, h = 14 + (i % 2) * 4;
+    s += `<path d="M${x} ${y} V${y - h} L${x + w / 2} ${y - h - 8} L${x + w} ${y - h} V${y} Z" fill="#1d1b18"/><rect x="${x + 6}" y="${y - h + 5}" width="4" height="5" fill="#e3dccb"/>`;
+  });
+
+  art.innerHTML = s;
+
+  // different card, different line: #bekci, #tasinanlar, #karanfil, #yukari
+  const lines = {
+    bekci: ['Bekçi yok orada.', 'Herkes efsane diyor. Bir tek onlar hatırlıyor.'],
+    tasinanlar: ['Taşınanlardan birinin adını söyle.', 'Nereye taşındılar? Hangi şehre? Bir kere olsun dönüp baktılar mı?'],
+    karanfil: ['İki saat önce burada değildi.', 'Biri her yıl aynı yere beyaz karanfil bırakıyor.'],
+    yukari: ['Yukarı çıkmıyorsun, değil mi?', 'Çıkmayacaktı. Söz vermişti.']
+  };
+  const pick = () => {
+    const k = location.hash.replace('#', '');
+    const v = lines[k] || lines.bekci;
+    document.getElementById('line').textContent = v[0];
+    document.getElementById('sub').textContent = v[1];
+  };
+  pick();
+  addEventListener('hashchange', pick);
+
+  // the hum: synthesized, nothing loaded
+  let ctx = null, nodes = [];
+  const btn = document.getElementById('hum');
+  const label = btn.querySelector('span');
+  const stop = () => {
+    nodes.forEach(n => { try { n.stop(); } catch (e) {} });
+    nodes = [];
+    document.body.classList.remove('playing');
+    btn.setAttribute('aria-pressed', 'false');
+    label.textContent = 'Kulaklık tak, dinle';
+  };
+  btn.addEventListener('click', async () => {
+    if (nodes.length) { stop(); return; }
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      await ctx.resume();
+      const t = ctx.currentTime, dur = 9;
+      const out = ctx.createGain();
+      out.gain.setValueAtTime(0, t);
+      out.gain.linearRampToValueAtTime(0.5, t + 2.5);
+      out.gain.setValueAtTime(0.5, t + dur - 1.2);
+      out.gain.linearRampToValueAtTime(0, t + dur);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 420;
+      lp.connect(out); out.connect(ctx.destination);
+      [[38, 'sawtooth', .5], [41.5, 'sawtooth', .35], [57, 'triangle', .3]].forEach(([f, type, g]) => {
+        const o = ctx.createOscillator(), gg = ctx.createGain();
+        o.type = type; o.frequency.setValueAtTime(f, t);
+        o.frequency.linearRampToValueAtTime(f * 1.12, t + dur);
+        gg.gain.value = g; o.connect(gg); gg.connect(lp); o.start(t); o.stop(t + dur);
+        nodes.push(o);
+      });
+      // metal stretching: slow rising whine
+      const m = ctx.createOscillator(), mg = ctx.createGain();
+      m.type = 'sine'; m.frequency.setValueAtTime(310, t + 3);
+      m.frequency.exponentialRampToValueAtTime(520, t + dur);
+      mg.gain.setValueAtTime(0, t); mg.gain.linearRampToValueAtTime(0.05, t + 5); mg.gain.linearRampToValueAtTime(0, t + dur);
+      m.connect(mg); mg.connect(out); m.start(t); m.stop(t + dur);
+      nodes.push(m);
+      document.body.classList.add('playing');
+      btn.setAttribute('aria-pressed', 'true');
+      label.textContent = 'Durdur';
+      setTimeout(() => { if (nodes.length) stop(); }, dur * 1000 + 100);
+    } catch (e) {
+      label.textContent = 'Ses bu tarayıcıda açılamadı';
+    }
+  });
+}
+</script>
+</body>
+</html>
